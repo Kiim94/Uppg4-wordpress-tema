@@ -1,0 +1,24 @@
+<?php
+
+//setup för temat för nat20
+function nat20_setup(){
+
+//lägg till stöd för att Wordpress kan hantera sidors titel
+    add_theme_support("title-tag"); 
+}
+
+//add_action: koppla funktion till wordpress-hook. 
+//after_setup_theme: körs när temat har laddats, därefter körs funktionen nat20_setup.
+add_action("after_setup_theme", "nat20_setup");
+
+//ladda in css
+function nat20_styles(){
+    //wp_enqueue_style - wordpress funktion för att ladda css
+    //nat20-style - namnet för stilmallen, kan heta vad som helst
+    //get_stylesheet_uri() - hämtar adressen till temats style.css
+    //array() - filen har inga beroenden
+    wp_enqueue_style("nat20-style", get_stylesheet_uri(), array(), "1.0");
+}
+
+//koppla function till hooken wp_enqueue_scripts
+add_action("wp_enqueue_scripts", "nat20_styles");
