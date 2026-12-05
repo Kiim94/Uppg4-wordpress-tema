@@ -4,21 +4,21 @@
 function nat20_setup(){
 
 //lägg till stöd för att Wordpress kan hantera sidors titel
-    add_theme_support("title-tag"); 
+    add_theme_support('title-tag'); 
 
     //stöd för thumbnails
-    add_theme_support("post-thumbnails");
+    add_theme_support('post-thumbnails');
 
     //stöd för logotyp - kunna byta ut osv
-    add_theme_support("custom-logo");
+    add_theme_support('custom-logo');
 
     //stöd för html5
-    add_theme_support("html5", array("gallery", "caption", "style", "script"));
+    add_theme_support('html5', array('gallery', 'caption', 'style', 'script'));
 }
 
 //add_action: koppla funktion till wordpress-hook. 
 //after_setup_theme: körs när temat har laddats, därefter körs funktionen nat20_setup.
-add_action("after_setup_theme", "nat20_setup");
+add_action('after_setup_theme', 'nat20_setup');
 
 //ladda in css
 function nat20_styles(){
@@ -26,8 +26,27 @@ function nat20_styles(){
     //nat20-style - namnet för stilmallen, kan heta vad som helst
     //get_stylesheet_uri() - hämtar adressen till temats style.css
     //array() - filen har inga beroenden
-    wp_enqueue_style("nat20-style", get_stylesheet_uri(), array(), "1.0");
+    wp_enqueue_style('nat20-style', get_stylesheet_uri(), array(), '1.0');
+
+    
 }
 
 //koppla function till hooken wp_enqueue_scripts
-add_action("wp_enqueue_scripts", "nat20_styles");
+add_action('wp_enqueue_scripts', 'nat20_styles');
+
+
+//samma för js
+function nat20_scripts(){
+    wp_enqueue_script('nat20-script', get_theme_file_uri('/main.js'), array(), '1.0', true);
+}
+
+add_action('wp_enqueue_scripts', 'nat20_scripts');
+
+//registrera meny
+function nat20_register_menus(){
+    register_nav_menus(array(
+        'main-menu' => 'Huvudmeny'
+    ));
+}
+
+add_action('after_setup_theme', 'nat20_register_menus');

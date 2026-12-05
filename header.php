@@ -50,11 +50,10 @@ body_class(); ?>>
             </button>
 
             <nav id="main-meny">
-                <ul>
-                    <li><a href="<?php echo esc_url(home_url("/")); ?>">Start</a></li>
-                    <li><a href="<?php echo esc_url(home_url("/butik/")); ?>">Butik</a></li>
-                    <li><a href="<?php echo esc_url(home_url("/nyheter/")); ?>">Nyheter</a></li>
-                    <li><a href="<?php echo esc_url(home_url("/om-oss/")); ?>">Om oss</a></li>
-                </ul>
+                <?php
+                //hade hårdkodat innan med a href="<?php echo esc_url(home_url("/"));
+                //lagt till i functions och kan nu göra nedan. Admin kan sedan ändra hur menyn ser utl i utseende kategorin i wordpress
+                wp_nav_menu(array("theme-location" => "main-menu", "container" => "false"));
+                ?>
             </nav>
     </header>
