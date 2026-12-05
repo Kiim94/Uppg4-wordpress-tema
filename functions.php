@@ -5,6 +5,15 @@ function nat20_setup(){
 
 //lägg till stöd för att Wordpress kan hantera sidors titel
     add_theme_support("title-tag"); 
+
+    //stöd för thumbnails
+    add_theme_support("post-thumbnails");
+
+    //stöd för logotyp - kunna byta ut osv
+    add_theme_support("custom-logo");
+
+    //stöd för html5
+    add_theme_support("html5", array("gallery", "caption", "style", "script"));
 }
 
 //add_action: koppla funktion till wordpress-hook. 
