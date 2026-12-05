@@ -48,10 +48,10 @@ body_class(); ?>>
 
         <nav id="main-meny">
             <ul>
-                <li><a href="<?php echo esc_url(home_url("/")); ?>" class="active">Start</a></li>
-                <li><a href="<?php echo esc_url(home_url("/butik")); ?>">Butik</a></li>
-                <li><a href="<?php echo esc_url(home_url("/nyheter")); ?>">Nyheter</a></li>
-                <li><a href="<?php echo esc_url(home_url("/om-oss")); ?>">Om oss</a></li>
+                <li><a href="<?php echo esc_url(home_url("/")); ?>">Start</a></li>
+                <li><a href="<?php echo esc_url(home_url("/butik/")); ?>">Butik</a></li>
+                <li><a href="<?php echo esc_url(home_url("/nyheter/")); ?>">Nyheter</a></li>
+                <li><a href="<?php echo esc_url(home_url("/om-oss/")); ?>">Om oss</a></li>
             </ul>
         </nav>
     </header>
