@@ -54,19 +54,19 @@ get_header(); ?>
             </div>
             <div id="find-content">
                 <div class="find-info">
-                    <h3>Vår adress:</h3>
-                    <p>Spelgatan 123, 800 00 FantasyStaden</p>
+                    <h3><?php the_field("address_title");?></h3>
+                    <p><?php the_field("contact_address");?></p>
                 </div>
                 <div class="find-info">
-                    <h3>Öppettider:</h3>
-                    <p>Måndag-Fredag: 10:00-18:00</p>
-                    <p>Lördag: 10:00-15:00</p>
-                    <p>Söndag: Stängt</p>
+                    <h3><?php the_field("opening_hours_title");?></h3>
+                    <p><?php 
+                    //flera fält: nl2br() gör att det blir radbrytningar
+                    echo nl2br(esc_html(get_field("opening_hours")));?></p>
                 </div>
                 <div class="find-info">
-                    <h3>Kontakta oss:</h3>
-                    <p>Telefon: 012-345 67 89</p>
-                    <p>E-post: fake@nat20.se</p>
+                    <h3><?php the_field("take_contact_title");?></h3>
+                    <p><?php the_field("contact_email");?></p>
+                    <p><?php the_field("contact_phone");?></p>
                 </div>
             </div>
         </section>
