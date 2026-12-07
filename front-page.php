@@ -2,12 +2,13 @@
 //hämtar header och placerar den överst på sidan
 get_header(); ?>
     <main>
-        <section id="hero">
+        <section id="hero" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(
+        '<?php echo esc_url(get_header_image()); ?>">
             <div class="hero-content">
                 <p class="greeting">DITT ÖDE AVGÖRS MED ETT TÄRNINGSKAST</p>
                 <h1>SAMLAS. SPELA. ÄVENTYRA</h1>
                 <p>Upptäck tärningar, miniatyrer och tillbehör som gör ditt nästa rollspelsäventyr oförglömligt.</p>
-                <a href="store.html" class="btn-primary">Utforska vårt utbud i butiken</a>
+                <a href="<?php echo esc_url(home_url("/butik/"));?>" class="btn-primary">Utforska vårt utbud i butiken</a>
             </div>
         </section>
 

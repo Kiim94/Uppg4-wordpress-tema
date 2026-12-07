@@ -11,41 +11,37 @@ get_header();
 
     <section id="news-grid-container">
         <div id="news-grid">
+            <?php 
+            //valde att ha posts_per_page enbart: wordpress ville inte skapa fler kategorier åt mig?
+            query_posts("posts_per_page=3");
 
-            <?php
-            //hämta senaste nyher och visa dem
-            $news_query = new WP_Query(array('post_type' => 'post', 'posts_per_page' => 3, 'post_status' => 'publish'));
-
-            if ($news_query->have_posts()):
-
-                //looptiloop
-                while ($news_query->have_posts()):
-                    $news_query->the_post(); ?>
+            if (have_posts()) {
+                while (have_posts()) {
+                    the_post();
+                    ?>
                     <article class="news-card">
 
                         <?php
-                        //visa utvald bild om det finns en
-                        if (has_post_thumbnail()):
-                            the_post_thumbnail('medium');
-                        endif; ?>
-                        <div class="news-info">
-                            <span class="news-date"><?php echo esc_html(get_the_date()); ?></span>
-                            <h2><?php the_title(); ?></h2>
+                        if (has_post_thumbnail()) {
+                            the_post_thumbnail();
+                        }
+                        ?>
 
-                            <?php the_excerpt(); ?>
-                            <a href="<?php echo esc_url(get_permalink()); ?>">Läs mer</a>
+                        <div class="news-info">
+                            <span class="news-date"><?php echo get_the_date(); ?></span>
+                            <h2><?php the_title(); ?></h2>
+                            <p><?php the_excerpt(); ?></p>
+                            <a href="<?php the_permalink(); ?>">Läs mer</a>
                         </div>
                     </article>
-                <?php endwhile; else: ?>
-                <p>Det finns inga nyheter just nu.</p>
-            <?php endif;
 
-            wp_reset_postdata(); ?>
-        </div>
+                <?php }
+            }
+            ?>
         </div>
     </section>
 </main>
 
 <?php
 get_footer();
-    ?>
+?>

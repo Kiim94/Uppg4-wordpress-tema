@@ -53,7 +53,7 @@ body_class(); ?>>
                 <?php
                 //hade hårdkodat innan med a href="<?php echo esc_url(home_url("/"));
                 //lagt till i functions och kan nu göra nedan. Admin kan sedan ändra hur menyn ser utl i utseende kategorin i wordpress
-                wp_nav_menu(array("theme-location" => "main-menu", "container" => "false"));
+                wp_nav_menu(array("theme_location" => "main-menu", "container" => "false"));
                 ?>
             </nav>
     </header>
