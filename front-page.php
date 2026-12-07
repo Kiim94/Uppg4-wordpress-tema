@@ -6,9 +6,11 @@ get_header(); ?>
         '<?php echo esc_url(get_header_image()); ?>">
             <div class="hero-content">
                 <p class="greeting">DITT ÖDE AVGÖRS MED ETT TÄRNINGSKAST</p>
-                <h1>SAMLAS. SPELA. ÄVENTYRA</h1>
-                <p>Upptäck tärningar, miniatyrer och tillbehör som gör ditt nästa rollspelsäventyr oförglömligt.</p>
-                <a href="<?php echo esc_url(home_url("/butik/"));?>" class="btn-primary">Utforska vårt utbud i butiken</a>
+                <h1><?php the_field("hero_title");?></h1>
+                <p><?php the_field('hero_description'); ?></p>
+                <a href="<?php echo esc_url(home_url("/butik/"));?>" class="btn-primary">
+                <?php the_field('hero_button_text'); ?>
+            </a>
             </div>
         </section>
 
