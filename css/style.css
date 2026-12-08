@@ -127,8 +127,8 @@ a {
 ===============================*/
 
 #hero {
-    background-position: center;
-    background-repeat: no-repeat;
+    background-image: linear-gradient(#00000080, #00000080);
+    background-position: 50%;
     background-size: cover;
     align-items: center;
     padding: 5rem;
@@ -167,54 +167,19 @@ a {
     background: #f0ebdd
 }
 
-#featured-goods .section-start {
+#featured-start .section-start {
     text-align: center;
     margin-bottom: 3rem
 }
 
-#featured-goods .section-start .greeting {
+#featured-start .section-start .greeting {
     color: #c5a45e;
     letter-spacing: .3rem;
     font-size: .8rem
 }
 
-#featured-goods .section-start h2 {
+#featured-start .section-start h2 {
     margin: .8rem 0
-}
-
-#featured-goods .product-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    display: grid
-}
-
-#featured-goods .product-card {
-    color: #f0ebdd;
-    background-color: #14251f;
-    border-radius: 8px;
-    overflow: hidden
-}
-
-#featured-goods .product-card img {
-    object-fit: cover;
-    width: 100%;
-    height: 240px;
-    display: block
-}
-
-#featured-goods .product-card .prod-info {
-    padding: 1.5rem
-}
-
-#featured-goods .product-card .prod-info a {
-    color: #c5a45e;
-    margin-top: .8rem;
-    text-decoration: none;
-    display: inline-block
-}
-
-#featured-goods .product-card .prod-info a:hover {
-    text-decoration: underline
 }
 
 #find-us {
@@ -424,6 +389,11 @@ a {
 ====================================*/
 #single-news article{
     padding:1rem 2rem;
+    max-width:1200px;
+    width: 100%;
+    margin:1rem auto;
+    background-color:#14251f;
+    border-radius: 8px;
 }
 
 #single-news article img{
@@ -432,17 +402,13 @@ a {
     max-width: 700px;
     max-height: 450px;
     object-fit: cover;
-    margin: 2rem auto;
-    border-radius: 8px;
+    margin: 1rem auto;
 }
 
-.news-content{
-    background-color:#14251f;
+#single-news, #single-news article img{
     color: #c5a45e;
-    padding:1rem;
-    border-radius:8px;
+    border:2px solid #c5a45e;
 }
-
 
 /*==================================
     BUTIK-SIDAN
@@ -460,24 +426,6 @@ a {
 
 #store-section .store-heading .greeting {
     color: #c5a45e
-}
-
-.store-filters {
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 1rem;
-    display: flex
-}
-
-.store-filters button {
-    color: #292b27;
-    background-color: #c5a45e;
-    border: none;
-    border-radius: 10px;
-    margin: .5rem;
-    padding: 1rem;
-    font-size: 1.2rem;
-    font-weight: 700
 }
 
 .store-grid {
@@ -531,6 +479,41 @@ a {
     text-align: center;
     background-color: #14251f;
     padding: 1rem
+}
+
+
+/*======================================
+    CSS FÖR TEMPLATES
+====================================*/
+
+.two-column-layout{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:3rem;
+    max-width:1200px;
+    margin:0 auto;
+    padding:3rem 2rem;
+}
+
+.main-content{
+    min-width:0;
+}
+
+.sidebar{
+    background-color:#243b30;
+    padding:1.5rem;
+    border-radius:8px;
+    color:#c5a45e;
+}
+
+.sidebar article{
+    margin-bottom:1.5rem;
+}
+
+.centered-layout{
+    max-width:800px;
+    margin:0 auto;
+    padding:3rem 2rem;
 }
 
 /*==================================
@@ -595,7 +578,7 @@ a {
         height: 240px
     }
 
-    #featured-goods .product-grid,
+    #featured-start .product-grid,
     #team-section #team-grid,
     #store-section .store-grid {
         grid-template-columns: 1fr
@@ -603,6 +586,10 @@ a {
 
     #find-content {
         flex-direction: column
+    }
+
+    .two-column-layout{
+        grid-template-columns:1fr;
     }
 }
 

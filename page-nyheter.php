@@ -30,7 +30,7 @@ get_header();
                         <div class="news-info">
                             <span class="news-date"><?php echo get_the_date(); ?></span>
                             <h2><?php the_title(); ?></h2>
-                            <p><?php the_excerpt(); ?></p>
+                            <?php the_excerpt(); ?>
                             <a href="<?php the_permalink(); ?>">Läs mer</a>
                         </div>
                     </article>

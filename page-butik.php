@@ -1,47 +1,46 @@
 <?php
-get_header(); 
+get_header();
 ?>
 
 <main>
-        <section id="store-section">
-            <div class="store-heading">
-                <p class="greeting">VÅRT UTBUD</p>
-                <h1>Butik</h1>
-                <p>Utrustning till din nästa spelkväll</p>
-            </div>
-            <div class="store-filters">
-                <button type="button">Alla</button>
-                <button type="button">Tärningar</button>
-                <button type="button">Miniatyrer</button>
-                <button type="button">Rollspels-böcker</button>
-                <button type="button">Tillbehör</button>
-            </div>
+    <section id="store-section">
+        <div class="store-heading">
+            <p class="greeting">VÅRT UTBUD</p>
+            <h1>Butik</h1>
+            <p>Utrustning till din nästa spelkväll</p>
+        </div>
 
-            <div class="store-grid">
-                <article class="store-card">
-                    <h2>DND-tärningar</h2>
-                    <p>Ett set med sex färgglada tärningar, med olika antal sidor</p>
-                    <strong>149 kr</strong>
-                    <button type="button">Lägg i varukorgen</button>
-                </article>
+        <div class="store-grid">
+            <?php
+            $product_query = new WP_Query(array(
+                "post_type" => "product",
+                "posts_per_page" => "-1",
+                "post_status" => "publish"
+            ));
 
-                <article class="store-card">
-                    <h2>Miniatyrer</h2>
-                    <p>En grupp på 8 goblins som varje spelmästare behöver för att förgylla kampanjen.</p>
-                    <p>Färger ingår ej.</p>
-                    <strong>200 kr</strong>
-                    <button type="button">Lägg i varukorgen</button>
-                </article>
+            if ($product_query->have_posts()):
+                while ($product_query->have_posts()):
+                    $product_query->the_post();
+                    ?>
+                    <article class="store-card">
+                        <h2><?php the_title(); ?></h2>
+                            <?php if (has_post_thumbnail()): ?>
+                                <?php the_post_thumbnail(); ?>
+                            <?php endif; ?>
 
-                <article class="store-card">
-                    <h2>Cthulus sovmorgon - solo rollspelsbok</h2>
-                    <p>Cthulu vaknar - men han har tagit sovmorgon idag. Din jobb är att se till att han vaknar på bra
-                        humör.</p>
-                    <strong>299 kr</strong>
-                    <button type="button">Lägg i varukorgen</button>
-                </article>
-            </div>
-        </section>
-    </main>
+                            <?php the_excerpt(); ?>
+                            <strong><?php echo esc_html(get_field("product_price")); ?> kr</strong>
+                            <button type="button">Lägg i varukorgen</button>
+                    </article>
+                <?php endwhile;
+                else: ?>
+                <p>Just nu finns inga produkter i butiken</p>
+            <?php endif;
 
-    <?php get_footer(); ?>
+            wp_reset_postdata(); ?>
+
+        </div>
+    </section>
+</main>
+
+<?php get_footer(); ?>
