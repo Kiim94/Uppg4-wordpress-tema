@@ -1,4 +1,7 @@
 <?php
+/*
+Template Name: Nyheter
+*/
 get_header();
 ?>
 
@@ -6,22 +9,28 @@ get_header();
 
     <section id="news-section">
         <h1>SENASTE NYTT</h1>
-        <p>Håll dig uppdaterad med de senaste nyheterna från vår butik!</p>
+        <p>Håll dig uppdaterad med de senaste nyheterna!</p>
     </section>
 
     <section id="news-grid-container">
         <div id="news-grid">
-            <?php 
-            //valde att ha posts_per_page enbart: wordpress ville inte skapa fler kategorier åt mig?
-            query_posts("posts_per_page=3");
+            <?php
 
-            if (have_posts()) {
-                while (have_posts()) {
-                    the_post();
+            //skapa en variabel/objekt av klassen WP_Query
+            $news_query = new WP_Query(array(
+                "post_type" => "post", //typen av post
+                "posts_per_page" => 3, //visa 3 poster på sidan
+                "post_status" => "publish" //status på den
+            ));
+            //om det finns poster, och medan det finns poster, visa dem
+            if ($news_query->have_posts()):
+                while ($news_query->have_posts()):
+                    $news_query->the_post();
                     ?>
                     <article class="news-card">
 
                         <?php
+                        //om det finns en thumbnail, visa den
                         if (has_post_thumbnail()) {
                             the_post_thumbnail();
                         }
@@ -34,9 +43,10 @@ get_header();
                             <a href="<?php the_permalink(); ?>">Läs mer</a>
                         </div>
                     </article>
-
-                <?php }
-            }
+                <?php endwhile;
+            endif;
+            //reset: återställer global postdata så att WP-funktioner efteråt inte råkar använda fel inlägg. "Stäng in dem"
+            wp_reset_postdata();
             ?>
         </div>
     </section>

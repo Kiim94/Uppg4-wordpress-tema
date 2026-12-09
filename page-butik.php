@@ -1,4 +1,7 @@
 <?php
+/*
+Template Name: Butik
+*/
 get_header();
 ?>
 

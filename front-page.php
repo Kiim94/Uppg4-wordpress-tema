@@ -1,4 +1,8 @@
 <?php
+/*
+Template Name: Start
+*/
+
 //hämtar header och placerar den överst på sidan
 get_header(); ?>
 <main>

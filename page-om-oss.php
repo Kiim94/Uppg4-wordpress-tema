@@ -1,4 +1,8 @@
 <?php
+/*
+Template Name: Om Oss
+*/
+
 get_header();
 ?>
 <main>
