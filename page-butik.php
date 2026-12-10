@@ -10,7 +10,9 @@ get_header();
         <div class="store-heading">
             <p class="greeting">VÅRT UTBUD</p>
             <h1>Butik</h1>
-            <p>Utrustning till din nästa spelkväll</p>
+            <p>Utrustning och tillbehör för din nästa spelkväll!</p>
+            <p>I butiken erbjuder vi rollspelsböcker, tärningar, figurer och mycket annat som förgyllar ditt och din
+                grupps nästa äventyr.</p>
         </div>
 
         <div class="store-grid">
@@ -27,16 +29,16 @@ get_header();
                     ?>
                     <article class="store-card">
                         <h2><?php the_title(); ?></h2>
-                            <?php if (has_post_thumbnail()): ?>
-                                <?php the_post_thumbnail(); ?>
-                            <?php endif; ?>
+                        <?php if (has_post_thumbnail()): ?>
+                            <?php the_post_thumbnail(); ?>
+                        <?php endif; ?>
 
-                            <?php the_excerpt(); ?>
-                            <strong><?php echo esc_html(get_field("product_price")); ?> kr</strong>
-                            <button type="button">Lägg i varukorgen</button>
+                        <?php the_excerpt(); ?>
+                        <strong><?php echo esc_html(get_field("product_price")); ?> kr</strong>
+                        <button type="button">Lägg i varukorgen</button>
                     </article>
                 <?php endwhile;
-                else: ?>
+            else: ?>
                 <p>Just nu finns inga produkter i butiken</p>
             <?php endif;
 

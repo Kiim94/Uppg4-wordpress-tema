@@ -518,8 +518,7 @@ a {
 /*==================================
     RESPONSIVITET
 ==================================*/
-
-@media (width<=750px) {
+@media (width<=800px) {
     html {
         font-size: 15px
     }
